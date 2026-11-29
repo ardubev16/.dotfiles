@@ -19,22 +19,23 @@ hl.env("TERMINAL", "kitty")
 ---- MONITORS ----
 ------------------
 -- Desk: BenQ (left), Samsung Odyssey G5 (centre), laptop panel (right).
--- Connector names change with the dock port, so both variants are listed;
--- unknown outputs are ignored. Check with: hyprctl monitors all
-hl.monitor({ output = "eDP-1", mode = "preferred",     position = "4480x360", scale = 1 })
-hl.monitor({ output = "DP-2",  mode = "preferred",     position = "0x360",    scale = 1 })
-hl.monitor({ output = "DP-4",  mode = "preferred",     position = "0x360",    scale = 1 })
-hl.monitor({ output = "DP-3",  mode = "2560x1440@144", position = "1920x0",   scale = 1 })
-hl.monitor({ output = "DP-5",  mode = "2560x1440@144", position = "1920x0",   scale = 1 })
+-- External screens match by EDID description, not connector: the DP-N name follows the dock
+-- port, so a foreign screen there would inherit their rules. Check with: hyprctl monitors all
+local LAPTOP  = "eDP-1"
+local ODYSSEY = "desc:Samsung Electric Company Odyssey G5 HNAX300925"
+local BENQ    = "desc:BNQ BenQ GL2450H B1G02168019"
+hl.monitor({ output = LAPTOP,  mode = "preferred",     position = "4480x360", scale = 1 })
+hl.monitor({ output = BENQ,    mode = "preferred",     position = "0x360",    scale = 1 })
+hl.monitor({ output = ODYSSEY, mode = "2560x1440@144", position = "1920x0",   scale = 1 })
 
 -----------------------
 ---- WORKSPACES  ------
 -----------------------
 -- Default monitor per workspace: the first connected output in each list wins, the laptop
 -- panel is the fallback so everything works with a single screen.
-local odyssey = { "DP-3", "DP-5", "eDP-1" }
-local laptop  = { "eDP-1", "DP-3", "DP-5" }
-local benq    = { "DP-2", "DP-4", "eDP-1" }
+local odyssey = { ODYSSEY, LAPTOP }
+local laptop  = { LAPTOP, ODYSSEY }
+local benq    = { BENQ, LAPTOP }
 local pins = { odyssey, odyssey, odyssey, odyssey, odyssey, odyssey, laptop, benq, benq, laptop }
 
 local function first_connected(list)
