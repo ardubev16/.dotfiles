@@ -14,18 +14,23 @@ open_near_click_launcher = false
 transition = []
 
 # Videos (Brave "Wake Lock") and caffeine are idle inhibitors, which Noctalia respects.
+# The fade dims the screen before every idle action: lock, then screen-off on the lock screen.
 [idle]
-pre_action_fade_seconds = 0
+pre_action_fade_seconds = 10
 
 [idle.behavior.lock]
 action = "lock"
 timeout = 300
 enabled = true
 
+# Not the native "screen_off": it sends the legacy `dispatch dpms`, which Hyprland's Lua config
+# rejects; Noctalia then blocks 500 ms per wake and drops the first keys typed on the lock screen.
 [idle.behavior.screen-off]
-action = "screen_off"
+action = "command"
+command = "hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'"
+resume_command = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'"
 timeout = 0           # never while unlocked
-locked_timeout = 5
+locked_timeout = 30
 enabled = true
 
 [idle.behavior.suspend]
