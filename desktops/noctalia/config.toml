@@ -8,6 +8,11 @@ screen_time_enabled = true
 open_near_click_control_center = true
 open_near_click_launcher = false
 
+# Telegram keeps its MPRIS player (Stopped, stale voice-message metadata) after playback ends,
+# so the media widget shows it as paused.
+[shell.mpris]
+blacklist = ["TelegramDesktop"]
+
 # No lock/unlock transition: with the default 1.5 s fade the lid-close suspend starts while the
 # desktop is still on screen, so it is visible again for a moment on resume.
 [lockscreen]
