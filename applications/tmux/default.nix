@@ -35,7 +35,7 @@
   home.activation.tmuxAgentsIntegrations = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     script="${config.xdg.configHome}/tmux/plugins/tmux-agents/integrations/install.sh"
     if [[ -x $script ]]; then
-      PATH="${pkgs.jq}/bin:$PATH" run "$script" install
+      PATH="${pkgs.jq}/bin:$PATH" run "$script" install omp
     fi
   '';
 
