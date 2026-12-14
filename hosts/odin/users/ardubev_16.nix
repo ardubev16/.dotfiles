@@ -22,7 +22,7 @@
     htop
     httpie
     just
-    kmonad
+    kanata
     mariadb
     nushell
     prek

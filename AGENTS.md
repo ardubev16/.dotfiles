@@ -17,7 +17,7 @@ Personal dotfiles managed with Nix flakes + Home Manager, laid out per [numtide/
 - `desktops/` — desktop environments, all gated on `global.gui`:
   - `hyprland/` + `noctalia/` — **current setup on odin**: Hyprland (Lua config, `hypr/hyprland.lua`) with the Noctalia v5 shell (`config.toml`). Both are dnf packages; their config files are out-of-store symlinks, so edits apply without a Home Manager switch (`hyprctl reload`, `noctalia msg config-reload`).
   - `gnome/` — GNOME settings/extensions (not the current desktop on odin).
-- `kmonad/` — keyboard remapping config per host.
+- `kanata/` — keyboard remapping config per host (`kanata/setup.sh` installs the systemd service).
 - `99-legacy/` — old pre-Nix configs (i3, zsh, vim); reference only, not wired in.
 - `install.sh` — bootstrap (Nix + first Home Manager switch).
 

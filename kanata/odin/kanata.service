@@ -1,0 +1,16 @@
+[Unit]
+Description=Kanata Laptop keyboard
+After=network.target
+
+[Service]
+Type=simple
+# bash -c: SELinux denies systemd exec'ing binaries under $HOME directly
+ExecStart=bash -c '/home/ardubev_16/.nix-profile/bin/kanata --nodelay --cfg /home/ardubev_16/.dotfiles/kanata/odin/config.kbd'
+Restart=always
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target
+
+# vim: ft=systemd
