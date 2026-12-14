@@ -14,6 +14,10 @@
   ;; Explicitly define keys to pass through
   ;; - Apparently sys is prnt on this keyboard
   esc  vold volu mute  lft down up rght  sys
+
+  ;; Keys only used by the game layer (dead everywhere else)
+  grv  1 2 3 4 5 6 7 8 9 0 min eql bspc  y h bksl del ins
+  lctl lmet rctl  f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
 )
 
 (defalias
@@ -42,6 +46,9 @@
                                     @medl                               @navl_spc               @numl
 
   esc  vold volu mute  lft down up rght  sys
+
+  XX   XX XX XX XX XX XX XX XX XX XX XX  XX  XX    XX XX XX  XX  XX
+  XX   XX   XX    XX XX XX XX XX XX XX XX XX XX  XX  XX
 )
 
 ;; Navigation Layer
@@ -52,16 +59,53 @@
                                     _                                   _                       _
 
   _  _ _ _  _ _ _ _  _
+
+  _  _ _ _ _ _ _ _ _ _ _ _ _ _  _ _ _ _ _
+  _ _ _  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; Media Layer
 (deflayer _MEDL
   _         _           _           _           _           _           XX          brdn        brup        XX          micm        _
-  _         lmet        lalt        lctl        lsft        _           prev        vold        volu        next        pp          _
+  _         lmet        lalt        lctl        lsft        @game       prev        vold        volu        next        pp          _
   _         _           _           _           _           _           XX          XX          XX          XX          mute
                                     _                                   _                       _
 
   _  _ _ _  _ _ _ _  _
+
+  _  _ _ _ _ _ _ _ _ _ _ _ _ _  _ _ _ _ _
+  _ _ _  _ _ _ _ _ _ _ _ _ _ _ _
+)
+
+;; Game Layer: plain QWERTY passthrough, no home-row mods (enter: hold lalt + g, exit: hold ralt + g)
+(defalias
+    game (layer-switch _GAME)
+    base (layer-switch _BL)
+    gamex (layer-toggle _GAMEX)
+)
+
+(deflayer _GAME
+  tab       q           w           e           r           t           u           i           o           p           [           ]
+  caps      a           s           d           f           g           j           k           l           ;           '           ret
+  lsft      z           x           c           v           b           m           ,           .           /           rsft
+                                    lalt                                spc                     @gamex
+
+  esc  vold volu mute  lft down up rght  sys
+
+  grv  1 2 3 4 5 6 7 8 9 0 min eql bspc  y h bksl del ins
+  lctl lmet rctl  f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
+)
+
+(deflayer _GAMEX
+  XX        XX          XX          XX          XX          XX          XX          XX          XX          XX          XX          XX
+  XX        XX          XX          XX          XX          @base       XX          XX          XX          XX          XX          XX
+  XX        XX          XX          XX          XX          XX          XX          XX          XX          XX          XX
+                                    XX                                  XX                      _
+
+  XX  XX XX XX  XX XX XX XX  XX
+
+  XX  XX XX XX XX XX XX XX XX XX XX XX XX XX  XX XX XX XX XX
+  XX XX XX  XX XX XX XX XX XX XX XX XX XX XX XX
 )
 
 ;; Number Layer
@@ -72,6 +116,9 @@
                                     _                                   _                       _
 
   _  _ _ _  _ _ _ _  _
+
+  _  _ _ _ _ _ _ _ _ _ _ _ _ _  _ _ _ _ _
+  _ _ _  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 (defalias
@@ -107,4 +154,7 @@
                                     _                                   _                       _
 
   _  _ _ _  _ _ _ _  _
+
+  _  _ _ _ _ _ _ _ _ _ _ _ _ _  _ _ _ _ _
+  _ _ _  _ _ _ _ _ _ _ _ _ _ _ _
 )
